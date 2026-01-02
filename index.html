@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>zaiproty</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 600;
+    }
+    input.title {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      margin: 24px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .columns {
+      display: flex;
+      gap: 16px;
+    }
+    .column {
+      flex: 1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    }
+    .column h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    .pro h2 { color: #2e7d32; }
+    .con h2 { color: #c62828; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      margin-bottom: 8px;
+    }
+    li input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border: none;
+      background: #eee;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<h1>zaiproty</h1>
+
+<input class="title" placeholder="Про що думаємо?" id="title">
+
+<div class="columns">
+  <div class="column pro">
+    <h2>ЗА</h2>
+    <ul id="pro"></ul>
+    <button onclick="addItem('pro')">+ додати</button>
+  </div>
+
+  <div class="column con">
+    <h2>ПРОТИ</h2>
+    <ul id="con"></ul>
+    <button onclick="addItem('con')">+ додати</button>
+  </div>
+</div>
+
+<script>
+  const save = () => {
+    localStorage.setItem('zaiproty', document.body.innerHTML);
+  };
+
+  const load = () => {
+    const data = localStorage.getItem('zaiproty');
+    if (data) document.body.innerHTML = data;
+  };
+
+  const addItem = (side) => {
+    const ul = document.getElementById(side);
+    const li = document.createElement('li');
+    const input = document.createElement('input');
+    input.placeholder = 'пункт...';
+    input.oninput = save;
+    li.appendChild(input);
+    ul.appendChild(li);
+    save();
+    input.focus();
+  };
+
+  window.onload = load;
+</script>
+
+</body>
+</html>
